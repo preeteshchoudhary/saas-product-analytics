@@ -1,29 +1,92 @@
-# SaaS Product Analytics & A/B Testing Engine
+# SaaS Product Analytics & A/B Testing
 
-![Python](https://img.shields.io/badge/Python-3.10-blue)
-![SQL](https://img.shields.io/badge/MySQL-Advanced-orange)
-![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red)
+**An interactive product analytics portfolio project for a simulated B2B SaaS business.**
 
-## 📌 Project Overview
-An end-to-end product analytics system for a B2B SaaS platform. Analyzed 10k+ users and 500k+ events to optimize the conversion funnel, evaluate A/B tests with statistical rigor, and track cohort retention. 
+Explore user acquisition, engagement, subscription revenue, product funnel events and experimentation with Python, MySQL and Streamlit.
 
-👉 **[View Live Dashboard Here](#)** *(Add your Streamlit Cloud link here)*
+**Python · Pandas · NumPy · SciPy · Plotly · Streamlit · MySQL**
 
-## 🛠 Tech Stack
-- **Database:** MySQL (Window Functions, CTEs, Aggregations)
-- **Data Manipulation:** Python (Pandas, NumPy)
-- **Statistical Testing:** SciPy (Chi-Squared tests, P-values, Confidence Intervals)
-- **Visualization:** Streamlit, Plotly, Seaborn, Matplotlib
+[Quick start](#quick-start) · [Dashboard](#dashboard) · [Data](#dataset) · [SQL analysis](#sql-analysis) · [Experiment notebook](notebooks/ab_testing_analysis.ipynb)
 
-## 📊 Key Business Insights
-1. **Funnel Bottleneck:** Identified a massive drop-off between onboarding completion and payment success.
-2. **A/B Test Shipped:** Proved that the `new_onboarding_flow` yielded a statistically significant conversion lift (p < 0.05), projecting a $45k annualized MRR increase.
-3. **Retention Crisis:** Discovered Month-1 churn dropping to 32%, triggering a shift in product strategy towards D7-D30 lifecycle engagement.
+## Dashboard
 
-## 🚀 How to Run Locally
+The Streamlit application provides four views:
+
+| View | What it covers |
+| --- | --- |
+| Executive dashboard | User counts, subscription revenue and daily engagement |
+| Funnel analysis | Unique user counts by product journey event |
+| A/B testing | Exploratory comparison of onboarding and pricing experiment groups |
+| Metrics health | Engagement, activation, retention and subscription indicators |
+
+[View application source](app/app.py)
+
+**Run the dashboard locally** at [http://localhost:8501](http://localhost:8501) after starting Streamlit. This is a local address, not a public hosted demo. No verified public deployment URL is currently listed.
+
+## Quick start
+
+Python 3.11 is a suitable starting environment. Run from the repository root:
+
 ```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cd app
-streamlit run app.py
+git clone https://github.com/preeteshchoudhary/saas-product-analytics.git
+cd saas-product-analytics
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app/app.py
+```
+
+On Windows PowerShell, activate the environment with ` .\.venv\Scripts\Activate.ps1` instead.
+
+The dashboard reads the included CSV files; a running MySQL server is not required for the Streamlit application.
+
+To use GitHub Codespaces, open **Code → Codespaces** and create a codespace if available. The repository includes a [development container configuration](.devcontainer/devcontainer.json).
+
+## Dataset
+
+The [data generator](data_generator.py) is configured to simulate 10,000 users and their activity, experiments and subscriptions. These are **synthetic records**, not actual customer or company data.
+
+| File | Contents |
+| --- | --- |
+| [users.csv](data/users.csv) | Signup dates, channels, countries and plans |
+| [events.csv](data/events.csv) | Product activity events |
+| [sessions.csv](data/sessions.csv) | Session timestamps and platforms |
+| [subscriptions.csv](data/subscriptions.csv) | Subscription dates and recurring revenue |
+| [ab_tests.csv](data/ab_tests.csv) | Experiment assignments |
+| [features.csv](data/features.csv) | Feature adoption |
+
+To regenerate the sample data, run `python data_generator.py` from the repository root. This replaces the CSV files; the included data can be used without regeneration.
+
+## SQL analysis
+
+The SQL files demonstrate MySQL 8+ analytics using CTEs, distinct counts, aggregations and date functions.
+
+- [Database schema](data/sql/schema.sql): tables for the six CSV datasets.
+- [Product analytics queries](data/sql/product_analytics.sql): event counts, acquisition and conversion analysis, cohort retention, engagement, feature adoption and subscription metrics.
+
+Create the tables in a MySQL database and import the matching CSV files before running the queries. SQL analyses are separate from the Streamlit CSV-based dashboard.
+
+## Experimentation and interpretation
+
+[Statistical testing module](app/ab_testing.py) · [Exploratory notebook](notebooks/ab_testing_analysis.ipynb)
+
+The project illustrates conversion-rate comparisons, absolute lift and chi-square significance testing. Synthetic event generation and experiment assignments have limitations: event coverage is incomplete, event counts need not form a sequential funnel, and simulated outcomes do not establish real-world causal effects or revenue gains.
+
+The notebook is exploratory and has no committed executed outputs. No real business impact, production deployment or specific revenue increase is claimed.
+
+## Repository structure
+
+```text
+app/              Streamlit UI, data loading, metrics and visualizations
+data/             Synthetic CSV datasets and SQL queries
+notebooks/        Exploratory A/B testing notebook
+.streamlit/       Dashboard theme
+.devcontainer/    Codespaces configuration
+data_generator.py Synthetic dataset generation
+requirements.txt  Python dependencies
+```
+
+## Project focus
+
+A portfolio demonstration of product analytics, SQL reporting, Python data analysis, statistical experimentation and interactive visualization.
+
