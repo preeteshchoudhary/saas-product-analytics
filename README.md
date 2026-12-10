@@ -21,7 +21,9 @@ The Streamlit application provides four views:
 
 [View application source](app/app.py)
 
-**Run the dashboard locally** at [http://localhost:8501](http://localhost:8501) after starting Streamlit. This is a local address, not a public hosted demo. No verified public deployment URL is currently listed.
+**Streamlit Cloud dashboard:** [Open the hosted dashboard](https://saas-appuct-analytics-vddr9bfsp9gmusrq6cgxo2.streamlit.app/). The app may take a moment to wake up.
+
+**Run locally:** Open [http://localhost:8501](http://localhost:8501) after starting Streamlit.
 
 ## Quick start
 
