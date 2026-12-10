@@ -2,9 +2,11 @@
 
 **An interactive product analytics portfolio project for a simulated B2B SaaS business.**
 
-Explore user acquisition, engagement, subscription revenue, product funnel events and experimentation with Python, MySQL and Streamlit.
+Explore user acquisition, engagement, subscription revenue, product journey events and experimentation across a synthetic dataset configured for 10,000 users. The dashboard calculates its metrics from bundled CSV files rather than hardcoded example results.
 
 **Python · Pandas · NumPy · SciPy · Plotly · Streamlit · MySQL**
+
+**[Launch the live Streamlit dashboard](https://saas-appuct-analytics-vddr9bfsp9gmusrq6cgxo2.streamlit.app/)**
 
 [Quick start](#quick-start) · [Dashboard](#dashboard) · [Data](#dataset) · [SQL analysis](#sql-analysis) · [Experiment notebook](notebooks/ab_testing_analysis.ipynb)
 
@@ -38,7 +40,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/app.py
 ```
 
-On Windows PowerShell, activate the environment with ` .\.venv\Scripts\Activate.ps1` instead.
+On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1` instead.
 
 The dashboard reads the included CSV files; a running MySQL server is not required for the Streamlit application.
 
@@ -88,7 +90,11 @@ data_generator.py Synthetic dataset generation
 requirements.txt  Python dependencies
 ```
 
-## Project focus
+## Metric definitions and limitations
 
-A portfolio demonstration of product analytics, SQL reporting, Python data analysis, statistical experimentation and interactive visualization.
+- Active MRR sums recurring revenue for subscriptions active on the snapshot date; the monthly chart uses month-end snapshots.
+- Daily active users (DAU) counts distinct users with sessions on the latest recorded date. The synthetic dataset has sparse activity near its end, so the last-day count can be unusually low.
+- Exact D30 retention counts eligible users with activity exactly 30 days after signup; subscription churn uses the opening subscription cohort in the latest 30-day window.
+- The SQL query collection and notebook are exploratory examples; several event-based conversion ratios are not ordered funnels. The legacy SQL revenue query groups subscription starts, not total active MRR.
+- The hosted executive dashboard was observed running; end-to-end checks of every hosted view are not yet documented.
 
